@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard | PlaceTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Header -->
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            <span class="brand-mark">P</span>
+            <span>PlaceTrack</span>
+        </a>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="#jobs">Manage Jobs</a>
+            <a href="#applicants">Applicants</a>
+            <button type="button" onclick="logoutUser()">Logout</button>
+        </nav>
+
+        <button
+            type="button"
+            class="menu-toggle"
+            onclick="toggleMenu()"
+            aria-label="Toggle navigation">
+            ☰
+        </button>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-panel">
+
+            <div>
+                <span class="eyebrow">COMPANY WORKSPACE</span>
+                <h1>Welcome, <span id="companyName">Company</span>!</h1>
+                <p>Manage your recruitment activities and connect with talented students.</p>
+            </div>
+
+            <a href="#jobs" class="btn">Manage Jobs →</a>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label">Posted Jobs</span>
+                <h2 id="jobCount">--</h2>
+                <p>Active opportunities</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Total Applicants</span>
+                <h2 id="applicantCount">--</h2>
+                <p>Student applications</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Interviews</span>
+                <h2 id="interviewCount">--</h2>
+                <p>Scheduled interviews</p>
+            </div>
+
+        </section>
+
+        <!-- Job Management -->
+        <section class="dashboard-section" id="jobs">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">RECRUITMENT</span>
+                    <h2>Job Management</h2>
+                    <p class="muted">Create and manage your job opportunities.</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Manage Job Opportunities</h3>
+                <p class="muted">
+                    Your posted jobs will appear here.
+                </p>
+
+                <button class="btn" type="button" disabled>
+                    Add New Job
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Applicant Management -->
+        <section class="dashboard-section" id="applicants">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">CANDIDATE TRACKING</span>
+                    <h2>Applicant Management</h2>
+                    <p class="muted">
+                        Review applications submitted by students.
+                    </p>
+                </div>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Student ID</th>
+                            <th>Job ID</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="4">
+                                Applicant records will appear here
+                                after backend integration.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Interview Management -->
+        <section class="dashboard-section" id="interviews">
+
+            <span class="eyebrow">INTERVIEW PROCESS</span>
+            <h2>Interview Management</h2>
+
+            <p class="muted">
+                Manage interview schedules and candidate selection
+                after connecting the interview module.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 PlaceTrack. Placement Management System.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const user = JSON.parse(
+                sessionStorage.getItem('loggedInUser') || 'null'
+            );
+
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('companyName').textContent =
+                user.username;
+
+        });
+
+        function logoutUser() {
+            sessionStorage.removeItem('loggedInUser');
+            window.location.href = 'login.html';
+        }
+    </script>
+
+</body>
+</html>

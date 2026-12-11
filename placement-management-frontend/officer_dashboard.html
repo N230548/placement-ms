@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Officer Dashboard | PlaceTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Header -->
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            <span class="brand-mark">P</span>
+            <span>PlaceTrack</span>
+        </a>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="#students">Students</a>
+            <a href="#companies">Companies</a>
+            <a href="#placements">Placements</a>
+            <button type="button" onclick="logoutUser()">Logout</button>
+        </nav>
+
+        <button
+            type="button"
+            class="menu-toggle"
+            onclick="toggleMenu()"
+            aria-label="Toggle navigation">
+            ☰
+        </button>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- Welcome -->
+        <section class="welcome-panel">
+            <div>
+                <span class="eyebrow">PLACEMENT ADMINISTRATION</span>
+                <h1>Welcome, <span id="officerName">Officer</span>!</h1>
+                <p>Monitor placement activities and coordinate recruitment processes.</p>
+            </div>
+
+            <a href="#students" class="btn">View Students →</a>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label">Total Students</span>
+                <h2 id="studentCount">--</h2>
+                <p>Registered students</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Companies</span>
+                <h2 id="companyCount">--</h2>
+                <p>Registered companies</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Selections</span>
+                <h2 id="selectionCount">--</h2>
+                <p>Student selections</p>
+            </div>
+
+        </section>
+
+        <!-- Student Management -->
+        <section class="dashboard-section" id="students">
+
+            <span class="eyebrow">STUDENT MANAGEMENT</span>
+            <h2>Student Records</h2>
+            <p class="muted">
+                View student information stored in the database.
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>CGPA</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentList">
+                        <tr>
+                            <td colspan="4">Loading student records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Company Management -->
+        <section class="dashboard-section" id="companies">
+
+            <span class="eyebrow">RECRUITMENT PARTNERS</span>
+            <h2>Company Management</h2>
+            <p class="muted">
+                Monitor registered companies and their recruitment activities.
+            </p>
+
+            <div class="stat-card">
+                <h3>Registered Companies</h3>
+                <p class="muted">
+                    Company records will appear here after backend integration.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Placement Overview -->
+        <section class="dashboard-section" id="placements">
+
+            <span class="eyebrow">PLACEMENT OVERVIEW</span>
+            <h2>Placement Activities</h2>
+            <p class="muted">
+                Monitor job opportunities, applications, interviews and final selections.
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Company ID</th>
+                            <th>Job ID</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="4">
+                                Placement information will appear here after backend integration.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 PlaceTrack. Placement Management System.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const user = JSON.parse(
+                sessionStorage.getItem('loggedInUser') || 'null'
+            );
+
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('officerName').textContent =
+                user.username;
+
+            loadStudents();
+        });
+
+        function logoutUser() {
+            sessionStorage.removeItem('loggedInUser');
+            window.location.href = 'login.html';
+        }
+    </script>
+
+</body>
+</html>
